@@ -14,8 +14,8 @@ const STAGE = {
   ERROR: "error",
 };
 
-export default function StoryTab({ meta, kid, notify, initialCode, onCodeChange }) {
-  const [stage, setStage] = useState(initialCode ? STAGE.LOADING : STAGE.SETUP);
+export default function StoryTab({ meta, kid, notify, initialCode, savedResult, onSave, isSaved, onCodeChange }) {
+  const [stage, setStage] = useState(savedResult ? STAGE.STORY : initialCode ? STAGE.LOADING : STAGE.SETUP);
   const [error, setError] = useState(null); // { message, answers }; answers === null — повторять нечего
 
   const [themes, setThemes] = useState([]); // пусто = все темы
@@ -25,7 +25,7 @@ export default function StoryTab({ meta, kid, notify, initialCode, onCodeChange 
   const [pickIndex, setPickIndex] = useState(0);
   const [answers, setAnswers] = useState({}); // slotId -> { text, label }
 
-  const [result, setResult] = useState(null);
+  const [result, setResult] = useState(savedResult);
   const [continuing, setContinuing] = useState(false);
 
   const activeSlots = useMemo(
@@ -138,6 +138,8 @@ export default function StoryTab({ meta, kid, notify, initialCode, onCodeChange 
       <StoryPage
         result={result}
         notify={notify}
+        onSave={onSave ? () => onSave(result) : null}
+        saved={isSaved?.(result.code) ?? false}
         onContinue={handleContinue}
         continuing={continuing}
         onNew={() => generate({})}

@@ -17,6 +17,8 @@ export default function StoryPage({
   newLabel,
   onSettings,
   settingsLabel,
+  onSave = null,
+  saved = false,
 }) {
   const [showPicks, setShowPicks] = useState(Boolean(credits));
   const chapterRefs = useRef([]);
@@ -104,6 +106,12 @@ export default function StoryPage({
       </div>
 
       <div className="story__actions story__actions--secondary">
+        {onSave && (
+          <button type="button" className="md-button md-button--tonal md-state" onClick={onSave} disabled={saved}>
+            <Icon name={saved ? "check" : "bookmark_add"} />
+            {saved ? "На полке" : "Сохранить на полку"}
+          </button>
+        )}
         <button type="button" className="md-button md-button--outlined md-state" onClick={onNew}>
           {newLabel}
         </button>

@@ -6,6 +6,166 @@
   flex-direction: column;
 }
 
+.app-main--home {
+  justify-content: center;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 50% 12%, rgb(91 102 125 / 0.18), transparent 42%),
+    #1b2a42;
+}
+
+.screen-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen-panel[hidden] {
+  display: none;
+}
+
+/* ---------- главная книжная сцена ---------- */
+.home-screen {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.home-frame {
+  width: min(100%, 460px, 57.27dvh);
+  aspect-ratio: 390 / 681;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 70.2% 29.8%;
+  background: #1b2a42;
+  box-shadow: 0 24px 72px rgb(3 10 23 / 0.32);
+}
+
+.home-artwork {
+  min-height: 0;
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+}
+
+.home-actions {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 32% 50%;
+  column-gap: 2%;
+  row-gap: 6.5%;
+  padding: 2.5% 7.8% 7.5%;
+  background: #1b2a42;
+}
+
+.home-action {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: #f39460;
+  color: #233049;
+  font: 600 clamp(14px, 5.2vw, 24px)/1.15 var(--md-ref-typeface-plain);
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+.home-action:hover { filter: brightness(1.05); }
+.home-action:active { transform: translateY(1px) scale(0.99); }
+.home-action:focus-visible { outline: 3px solid #f4e5cf; outline-offset: 3px; }
+.home-action--primary { grid-column: 1 / -1; }
+
+.home-action--secondary {
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px 5px 2px;
+  white-space: nowrap;
+  font-size: clamp(12px, 3.9vw, 17px);
+}
+
+.home-action__icon {
+  display: block;
+  width: 44%;
+  height: 55%;
+  min-height: 28px;
+}
+
+.library-screen {
+  max-width: 760px;
+}
+
+.library-screen__intro h1 { margin: 0 0 8px; color: var(--md-sys-color-primary); }
+.library-screen__intro p, .library-empty p { margin: 0; color: var(--md-sys-color-on-surface-variant); }
+.library-screen__notice { padding: 12px 16px; border-radius: 14px; background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); }
+
+.library-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 360px;
+  padding: 36px 20px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 24px;
+  background: var(--md-sys-color-surface-container-low);
+  text-align: center;
+}
+
+.library-empty__books { width: 76px; height: 60px; }
+.library-empty h2 { margin: 0; }
+
+.library-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+
+.library-book {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #e9d8b8;
+  color: #292a35;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.16);
+}
+
+.library-book__open {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 116px;
+  padding: 18px 56px 18px 18px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.library-book__mark { display: grid; flex: 0 0 42px; height: 54px; place-items: center; border-radius: 5px 9px 9px 5px; background: #b85e49; color: #f6e5c4; font-size: 24px; box-shadow: inset 4px 0 rgb(65 41 44 / 0.2); }
+.library-book__content { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
+.library-book__title { font: 600 17px/22px var(--md-ref-typeface-brand); }
+.library-book__excerpt { overflow: hidden; color: #55505a; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.library-book__date { color: #726b71; font-size: 12px; }
+.library-book__arrow { margin-left: auto; font-size: 34px; line-height: 1; }
+.library-book__remove { position: absolute; top: 8px; right: 8px; color: #4a4650; }
+
+@media (min-width: 700px) {
+  .home-frame { border: 1px solid rgb(244 229 207 / 0.16); border-radius: 8px; }
+}
+
+@media (max-width: 360px) {
+  .home-action--secondary { font-size: 11px; }
+  .home-action__icon { min-height: 24px; }
+}
+
 .screen {
   flex: 1;
   width: 100%;
