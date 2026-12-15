@@ -35,6 +35,7 @@
 
 .home-frame {
   width: min(100%, 460px, 57.27dvh);
+  container-type: inline-size;
   aspect-ratio: 390 / 681;
   overflow: hidden;
   display: grid;
@@ -94,9 +95,24 @@
 
 .home-action__icon {
   display: block;
-  width: 44%;
-  height: 55%;
-  min-height: 28px;
+  flex: 0 0 auto;
+  background-repeat: no-repeat;
+  background-size: 100cqw auto;
+  mask-image: radial-gradient(ellipse at center, #000 68%, rgb(0 0 0 / 0.9) 82%, transparent 100%);
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+}
+
+.home-action__icon--paper {
+  width: 27.8cqw;
+  height: 11.7cqw;
+  background-position: -12.8cqw -151.2cqw;
+}
+
+.home-action__icon--books {
+  width: 22cqw;
+  height: 9.3cqw;
+  background-position: -60.6cqw -151.2cqw;
 }
 
 .library-screen {
@@ -163,7 +179,6 @@
 
 @media (max-width: 360px) {
   .home-action--secondary { font-size: 11px; }
-  .home-action__icon { min-height: 24px; }
 }
 
 .screen {
